@@ -1,0 +1,115 @@
+.pomodoro-timer {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.pomodoro-timer.running .pomodoro-display {
+  color: #fbbf24;
+  text-shadow: 0 0 10px rgba(251, 191, 36, 0.5);
+}
+
+.pomodoro-timer.complete .pomodoro-display {
+  animation: pomoPulse 0.5s ease-in-out infinite;
+}
+
+@keyframes pomoPulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.2); }
+}
+
+.pomodoro-ring {
+  position: relative;
+  width: 40px;
+  height: 40px;
+}
+
+.pomodoro-ring svg {
+  transform: rotate(-90deg);
+}
+
+.ring-bg {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.05);
+  stroke-width: 3;
+}
+
+.app.light .ring-bg {
+  stroke: rgba(0, 0, 0, 0.06);
+}
+
+.ring-progress {
+  fill: none;
+  stroke: url(#pomoGradient, #7850ff);
+  stroke: #7850ff;
+  stroke-width: 3;
+  stroke-linecap: round;
+  transition: stroke-dashoffset 0.5s ease;
+}
+
+.pomodoro-display {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 9px;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.5);
+  cursor: pointer;
+  transition: all 0.3s;
+  font-family: 'Inter', monospace;
+}
+
+.app.light .pomodoro-display {
+  color: rgba(0, 0, 0, 0.5);
+}
+
+.pomodoro-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.pomo-btn {
+  width: 20px;
+  height: 20px;
+  border-radius: 6px;
+  border: none;
+  background: rgba(255, 255, 255, 0.06);
+  color: rgba(255, 255, 255, 0.4);
+  cursor: pointer;
+  font-size: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+  font-family: 'Inter', sans-serif;
+}
+
+.app.light .pomo-btn {
+  background: rgba(0, 0, 0, 0.06);
+  color: rgba(0, 0, 0, 0.4);
+}
+
+.pomo-btn:hover {
+  background: rgba(120, 80, 255, 0.2);
+  color: #fff;
+  transform: scale(1.1);
+}
+
+.app.light .pomo-btn:hover {
+  color: #1a1a2e;
+}
+
+.pomodoro-badge {
+  font-size: 10px;
+  font-weight: 600;
+  color: rgba(255, 100, 100, 0.7);
+  white-space: nowrap;
+}
+
+.app.light .pomodoro-badge {
+  color: rgba(200, 60, 60, 0.7);
+}

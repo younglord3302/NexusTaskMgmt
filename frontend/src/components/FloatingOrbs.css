@@ -1,0 +1,8 @@
+.floating-orbs-canvas {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  filter: blur(60px) saturate(1.2);
+  opacity: 0.85;
+}

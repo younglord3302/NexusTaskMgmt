@@ -1,0 +1,94 @@
+.search-wrapper {
+  margin-bottom: 16px;
+}
+
+.search-inner {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 14px;
+  padding: 10px 14px;
+  transition: border-color 0.2s;
+}
+
+.app.light .search-inner {
+  background: rgba(0, 0, 0, 0.03);
+  border: 1px solid rgba(0, 0, 0, 0.06);
+}
+
+.search-inner:focus-within {
+  border-color: rgba(120, 80, 255, 0.4);
+}
+
+.search-icon {
+  font-size: 16px;
+  flex-shrink: 0;
+}
+
+.search-inner input {
+  flex: 1;
+  background: none;
+  border: none;
+  outline: none;
+  color: #fff;
+  font-size: 14px;
+  font-family: 'Inter', sans-serif;
+}
+
+.app.light .search-inner input {
+  color: #1a1a2e;
+}
+
+.search-inner input::placeholder {
+  color: rgba(255, 255, 255, 0.2);
+}
+
+.app.light .search-inner input::placeholder {
+  color: rgba(0, 0, 0, 0.25);
+}
+
+.search-clear {
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
+  border: none;
+  background: rgba(255, 255, 255, 0.06);
+  color: rgba(255, 255, 255, 0.3);
+  cursor: pointer;
+  font-size: 11px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: all 0.2s;
+}
+
+.app.light .search-clear {
+  background: rgba(0, 0, 0, 0.06);
+  color: rgba(0, 0, 0, 0.3);
+}
+
+.search-clear:hover {
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
+}
+
+.app.light .search-clear:hover {
+  background: rgba(0, 0, 0, 0.12);
+  color: #1a1a2e;
+}
+
+.search-count {
+  display: block;
+  text-align: right;
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.2);
+  margin-top: 6px;
+  padding-right: 4px;
+}
+
+.app.light .search-count {
+  color: rgba(0, 0, 0, 0.25);
+}

@@ -1,0 +1,97 @@
+.filter-bar {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 20px;
+  padding: 4px;
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255, 255, 255, 0.04);
+  border-radius: 14px;
+}
+
+.app.light .filter-bar {
+  background: rgba(0, 0, 0, 0.02);
+  border: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.filter-btn {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 16px;
+  border: none;
+  border-radius: 10px;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.35);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-family: 'Inter', sans-serif;
+}
+
+.app.light .filter-btn {
+  color: rgba(0, 0, 0, 0.4);
+}
+
+.filter-btn:hover {
+  color: rgba(255, 255, 255, 0.6);
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.app.light .filter-btn:hover {
+  color: rgba(0, 0, 0, 0.6);
+  background: rgba(0, 0, 0, 0.04);
+}
+
+.filter-btn.active {
+  background: rgba(120, 80, 255, 0.15);
+  color: #fff;
+  box-shadow: 0 2px 12px rgba(120, 80, 255, 0.15);
+}
+
+.app.light .filter-btn.active {
+  color: #1a1a2e;
+  background: rgba(120, 80, 255, 0.1);
+  box-shadow: 0 2px 12px rgba(120, 80, 255, 0.08);
+}
+
+.filter-icon { font-size: 14px; }
+
+.filter-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 6px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.06);
+  font-size: 11px;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.4);
+  margin-left: 4px;
+}
+
+.app.light .filter-count {
+  background: rgba(0, 0, 0, 0.06);
+  color: rgba(0, 0, 0, 0.4);
+}
+
+.filter-btn.active .filter-count {
+  background: rgba(255, 255, 255, 0.15);
+  color: #fff;
+}
+
+.app.light .filter-btn.active .filter-count {
+  background: rgba(0, 0, 0, 0.1);
+  color: #1a1a2e;
+}
+
+@media (max-width: 600px) {
+  .filter-btn { padding: 8px 10px; font-size: 12px; }
+  .filter-label { display: none; }
+  .filter-icon { font-size: 18px; }
+  .filter-count { display: none; }
+}

@@ -1,0 +1,142 @@
+.export-modal {
+  max-width: 520px;
+}
+
+.export-info {
+  margin-bottom: 16px;
+}
+
+.export-info p {
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.6);
+  font-family: 'Inter', sans-serif;
+}
+
+.app.light .export-info p {
+  color: rgba(0, 0, 0, 0.6);
+}
+
+.export-format {
+  margin-bottom: 16px;
+}
+
+.export-format label {
+  display: block;
+  font-size: 12px;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.5);
+  margin-bottom: 8px;
+  font-family: 'Inter', sans-serif;
+}
+
+.app.light .export-format label {
+  color: rgba(0, 0, 0, 0.45);
+}
+
+.format-options {
+  display: flex;
+  gap: 8px;
+}
+
+.format-btn {
+  padding: 8px 20px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.03);
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 13px;
+  font-family: 'Inter', sans-serif;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.format-btn:hover {
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.format-btn.selected {
+  border-color: rgba(120, 80, 255, 0.5);
+  background: rgba(120, 80, 255, 0.15);
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.app.light .format-btn {
+  border-color: rgba(0, 0, 0, 0.1);
+  background: rgba(0, 0, 0, 0.03);
+  color: rgba(0, 0, 0, 0.55);
+}
+
+.export-preview {
+  margin-bottom: 16px;
+}
+
+.export-preview label {
+  display: block;
+  font-size: 12px;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.5);
+  margin-bottom: 8px;
+  font-family: 'Inter', sans-serif;
+}
+
+.app.light .export-preview label {
+  color: rgba(0, 0, 0, 0.45);
+}
+
+.export-code {
+  background: rgba(0, 0, 0, 0.3);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 10px;
+  padding: 12px;
+  font-size: 11px;
+  font-family: 'Courier New', monospace;
+  color: rgba(255, 255, 255, 0.5);
+  max-height: 150px;
+  overflow: auto;
+  white-space: pre-wrap;
+  word-break: break-all;
+}
+
+.app.light .export-code {
+  background: rgba(0, 0, 0, 0.04);
+  border-color: rgba(0, 0, 0, 0.08);
+  color: rgba(0, 0, 0, 0.5);
+}
+
+.export-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.export-btn {
+  flex: 1;
+  padding: 12px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.05);
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 13px;
+  font-weight: 500;
+  font-family: 'Inter', sans-serif;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.export-btn:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.export-btn-download {
+  background: linear-gradient(135deg, rgba(120, 80, 255, 0.3), rgba(255, 100, 180, 0.3));
+  border-color: rgba(120, 80, 255, 0.3);
+}
+
+.export-btn-download:hover {
+  background: linear-gradient(135deg, rgba(120, 80, 255, 0.4), rgba(255, 100, 180, 0.4));
+}
+
+.app.light .export-btn {
+  border-color: rgba(0, 0, 0, 0.1);
+  background: rgba(0, 0, 0, 0.04);
+  color: rgba(0, 0, 0, 0.6);
+}

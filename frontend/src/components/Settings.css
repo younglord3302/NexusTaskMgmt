@@ -1,0 +1,280 @@
+.settings-view {
+  padding-bottom: 40px;
+}
+
+.settings-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 24px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.app.light .settings-header {
+  border-bottom-color: rgba(0, 0, 0, 0.06);
+}
+
+.settings-header h2 {
+  font-size: 22px;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.9);
+  font-family: 'Inter', sans-serif;
+}
+
+.app.light .settings-header h2 {
+  color: rgba(0, 0, 0, 0.85);
+}
+
+.settings-sections {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.settings-section {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 16px;
+  padding: 20px;
+}
+
+.app.light .settings-section {
+  background: rgba(0, 0, 0, 0.02);
+  border-color: rgba(0, 0, 0, 0.06);
+}
+
+.settings-section-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.7);
+  margin-bottom: 16px;
+  font-family: 'Inter', sans-serif;
+}
+
+.app.light .settings-section-title {
+  color: rgba(0, 0, 0, 0.65);
+}
+
+.settings-row {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.settings-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex: 1;
+  min-width: 140px;
+}
+
+.settings-field label {
+  font-size: 12px;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.5);
+  font-family: 'Inter', sans-serif;
+}
+
+.app.light .settings-field label {
+  color: rgba(0, 0, 0, 0.45);
+}
+
+.settings-field input[type="number"] {
+  padding: 10px 14px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.05);
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 14px;
+  font-family: 'Inter', sans-serif;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.settings-field input[type="number"]:focus {
+  border-color: rgba(120, 80, 255, 0.5);
+}
+
+.app.light .settings-field input[type="number"] {
+  border-color: rgba(0, 0, 0, 0.1);
+  background: rgba(0, 0, 0, 0.03);
+  color: rgba(0, 0, 0, 0.7);
+}
+
+.settings-toggle-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+  gap: 16px;
+}
+
+.settings-toggle-row:last-child {
+  border-bottom: none;
+}
+
+.app.light .settings-toggle-row {
+  border-bottom-color: rgba(0, 0, 0, 0.04);
+}
+
+.toggle-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.toggle-label {
+  font-size: 13px;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.7);
+  font-family: 'Inter', sans-serif;
+}
+
+.app.light .toggle-label {
+  color: rgba(0, 0, 0, 0.65);
+}
+
+.toggle-desc {
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.3);
+  font-family: 'Inter', sans-serif;
+}
+
+.app.light .toggle-desc {
+  color: rgba(0, 0, 0, 0.3);
+}
+
+.toggle-switch {
+  position: relative;
+  width: 44px;
+  height: 24px;
+  flex-shrink: 0;
+  cursor: pointer;
+}
+
+.toggle-switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.toggle-slider {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 24px;
+  transition: 0.3s;
+}
+
+.toggle-slider::before {
+  content: '';
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  left: 3px;
+  bottom: 3px;
+  background: rgba(255, 255, 255, 0.5);
+  border-radius: 50%;
+  transition: 0.3s;
+}
+
+.toggle-switch input:checked + .toggle-slider {
+  background: linear-gradient(135deg, rgba(120, 80, 255, 0.6), rgba(255, 100, 180, 0.6));
+}
+
+.toggle-switch input:checked + .toggle-slider::before {
+  transform: translateX(20px);
+  background: white;
+}
+
+.accent-presets {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.accent-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  border: 2px solid transparent;
+  background: rgba(255, 255, 255, 0.03);
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.accent-btn:hover {
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.accent-btn.selected {
+  border-color: rgba(120, 80, 255, 0.5);
+  background: rgba(120, 80, 255, 0.1);
+}
+
+.app.light .accent-btn {
+  background: rgba(0, 0, 0, 0.03);
+}
+
+.accent-dot {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+}
+
+.accent-name {
+  font-size: 10px;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.5);
+  font-family: 'Inter', sans-serif;
+}
+
+.app.light .accent-name {
+  color: rgba(0, 0, 0, 0.45);
+}
+
+.settings-notice {
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.3);
+  margin-top: 8px;
+  font-family: 'Inter', sans-serif;
+}
+
+.app.light .settings-notice {
+  color: rgba(0, 0, 0, 0.3);
+}
+
+.about-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.about-info p {
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.5);
+  font-family: 'Inter', sans-serif;
+}
+
+.app.light .about-info p {
+  color: rgba(0, 0, 0, 0.5);
+}
+
+.about-tech {
+  font-size: 11px !important;
+  color: rgba(255, 255, 255, 0.3) !important;
+  margin-top: 4px;
+}
+
+.app.light .about-tech {
+  color: rgba(0, 0, 0, 0.3) !important;
+}

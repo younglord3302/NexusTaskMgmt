@@ -1,0 +1,434 @@
+.task-card-item {
+  margin-bottom: 10px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255, 255, 255, 0.04);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  overflow: hidden;
+  opacity: 0;
+  transform: translateY(12px) scale(0.97);
+}
+
+.task-card-item.visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.task-card-item.exiting {
+  opacity: 0;
+  transform: translateX(60px) scale(0.95);
+  margin-bottom: -50px;
+}
+
+.app.light .task-card-item {
+  background: rgba(0, 0, 0, 0.02);
+  border: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.task-card-item:hover {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(120, 80, 255, 0.25);
+  transform: translateX(4px) scale(1.01);
+  box-shadow: 
+    0 8px 32px rgba(0, 0, 0, 0.25),
+    0 0 0 1px rgba(120, 80, 255, 0.2),
+    0 0 24px rgba(120, 80, 255, 0.12);
+}
+
+.app.light .task-card-item:hover {
+  background: rgba(0, 0, 0, 0.05);
+  border-color: rgba(120, 80, 255, 0.3);
+  box-shadow: 
+    0 8px 32px rgba(0, 0, 0, 0.1),
+    0 0 0 1px rgba(120, 80, 255, 0.15),
+    0 0 24px rgba(120, 80, 255, 0.1);
+}
+
+.task-card-item.completed { opacity: 0.4; }
+.task-card-item.completed:hover { opacity: 0.6; }
+
+.task-card-item.selected {
+  border-color: rgba(120, 80, 255, 0.5);
+  background: rgba(120, 80, 255, 0.06);
+}
+
+.task-card-item.bulk-mode:hover {
+  transform: none;
+}
+
+.card-main {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 18px;
+  gap: 10px;
+}
+
+.card-left {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  flex: 1;
+  min-width: 0;
+  cursor: pointer;
+}
+
+.card-content {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1;
+  min-width: 0;
+}
+
+.card-title {
+  font-size: 15px;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.85);
+  letter-spacing: 0.2px;
+  transition: all 0.3s;
+  word-break: break-word;
+}
+
+.app.light .card-title {
+  color: rgba(0, 0, 0, 0.8);
+}
+
+.task-card-item.completed .card-title {
+  text-decoration: line-through;
+  color: rgba(255, 255, 255, 0.25);
+}
+
+.app.light .task-card-item.completed .card-title {
+  color: rgba(0, 0, 0, 0.25);
+}
+
+.card-meta {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 10px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.3px;
+}
+
+.category-badge {
+  background: rgba(120, 80, 255, 0.1);
+  color: rgba(180, 160, 255, 0.8);
+}
+
+.app.light .category-badge {
+  background: rgba(120, 80, 255, 0.08);
+  color: rgba(100, 60, 200, 0.8);
+}
+
+.priority-badge { font-weight: 600; }
+
+.due-badge {
+  background: rgba(255, 255, 255, 0.04);
+  font-weight: 600;
+}
+
+.app.light .due-badge {
+  background: rgba(0, 0, 0, 0.04);
+}
+
+.recurring-badge {
+  background: rgba(59, 130, 246, 0.1);
+  color: rgba(120, 160, 255, 0.8);
+  font-weight: 600;
+}
+
+.app.light .recurring-badge {
+  background: rgba(59, 130, 246, 0.08);
+  color: rgba(37, 99, 235, 0.8);
+}
+
+/* Description toggle */
+.desc-toggle {
+  background: rgba(255, 255, 255, 0.04);
+  color: rgba(255, 255, 255, 0.4);
+  cursor: pointer;
+  border: none;
+  font-family: 'Inter', sans-serif;
+  font-size: 11px;
+  padding: 3px 10px;
+  border-radius: 20px;
+  transition: all 0.2s;
+}
+
+.app.light .desc-toggle {
+  background: rgba(0, 0, 0, 0.04);
+  color: rgba(0, 0, 0, 0.4);
+}
+
+.desc-toggle:hover {
+  background: rgba(120, 80, 255, 0.15);
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.app.light .desc-toggle:hover {
+  color: rgba(0, 0, 0, 0.8);
+}
+
+.card-description {
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.35);
+  line-height: 1.5;
+  padding: 4px 0 0;
+  animation: slideIn 0.2s ease;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.app.light .card-description {
+  color: rgba(0, 0, 0, 0.4);
+}
+
+/* Bulk checkbox */
+.bulk-checkbox {
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.bulk-checkbox input[type="checkbox"] {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 8px;
+  border: 2px solid rgba(255, 255, 255, 0.15);
+  background: rgba(255, 255, 255, 0.03);
+  cursor: pointer;
+  transition: all 0.2s;
+  position: relative;
+}
+
+.app.light .bulk-checkbox input[type="checkbox"] {
+  border: 2px solid rgba(0, 0, 0, 0.15);
+  background: rgba(0, 0, 0, 0.03);
+}
+
+.bulk-checkbox input[type="checkbox"]:checked {
+  background: linear-gradient(135deg, #7850ff, #9333ea);
+  border-color: transparent;
+}
+
+.bulk-checkbox input[type="checkbox"]:checked::after {
+  content: '✓';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: white;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+/* Right side: pomodoro + actions */
+.card-right {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+/* Custom checkbox */
+.custom-checkbox {
+  width: 22px;
+  height: 22px;
+  border-radius: 8px;
+  border: 2px solid rgba(255, 255, 255, 0.15);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  margin-top: 1px;
+}
+
+.app.light .custom-checkbox {
+  border: 2px solid rgba(0, 0, 0, 0.15);
+}
+
+.checkbox-inner {
+  font-size: 12px;
+  color: #fff;
+  font-weight: 700;
+  transform: scale(0);
+  transition: transform 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.task-card-item.completed .custom-checkbox {
+  background: linear-gradient(135deg, #7850ff, #9333ea);
+  border-color: transparent;
+}
+
+.task-card-item.completed .checkbox-inner {
+  transform: scale(1);
+}
+
+.card-left:hover .custom-checkbox {
+  border-color: rgba(120, 80, 255, 0.5);
+  box-shadow: 0 0 0 3px rgba(120, 80, 255, 0.1);
+}
+
+/* Actions */
+.card-actions {
+  display: flex;
+  gap: 4px;
+  flex-shrink: 0;
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+
+.task-card-item:hover .card-actions { opacity: 1; }
+
+.action-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  transition: all 0.2s;
+}
+
+.edit-btn:hover { background: rgba(59, 130, 246, 0.15); transform: scale(1.1); }
+.delete-btn:hover { background: rgba(239, 68, 68, 0.15); transform: scale(1.1); }
+
+/* Confetti canvas */
+.confetti-canvas {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  z-index: 10;
+}
+
+/* Tags */
+.card-tags {
+  display: flex;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+
+.card-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 10px;
+  font-size: 10px;
+  font-weight: 500;
+  background: rgba(120, 80, 255, 0.08);
+  color: rgba(180, 160, 255, 0.6);
+  border: 1px solid rgba(120, 80, 255, 0.1);
+}
+
+.app.light .card-tag {
+  background: rgba(120, 80, 255, 0.06);
+  color: rgba(100, 60, 200, 0.6);
+  border-color: rgba(120, 80, 255, 0.08);
+}
+
+/* Subtasks in card */
+.card-subtasks {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 6px 0 0;
+  animation: slideIn 0.2s ease;
+}
+
+.card-subtask {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 8px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.02);
+  font-size: 12px;
+}
+
+.app.light .card-subtask {
+  background: rgba(0, 0, 0, 0.02);
+}
+
+.card-subtask.completed span {
+  text-decoration: line-through;
+  opacity: 0.4;
+}
+
+.card-subtask input[type="checkbox"] {
+  accent-color: #7850ff;
+  width: 14px;
+  height: 14px;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.card-subtask span {
+  color: rgba(255, 255, 255, 0.5);
+  font-family: 'Inter', sans-serif;
+}
+
+.app.light .card-subtask span {
+  color: rgba(0, 0, 0, 0.5);
+}
+
+/* Drag handle */
+.drag-handle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 32px;
+  border-radius: 6px;
+  color: rgba(255, 255, 255, 0.15);
+  font-size: 14px;
+  cursor: grab;
+  flex-shrink: 0;
+  transition: all 0.2s;
+  user-select: none;
+}
+
+.app.light .drag-handle {
+  color: rgba(0, 0, 0, 0.15);
+}
+
+.drag-handle:hover {
+  color: rgba(255, 255, 255, 0.4);
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.app.light .drag-handle:hover {
+  color: rgba(0, 0, 0, 0.4);
+  background: rgba(0, 0, 0, 0.05);
+}
+
+.task-card-item[draggable="true"]:active {
+  opacity: 0.7;
+  cursor: grabbing;
+}
+
+@media (max-width: 600px) {
+  .card-main { padding: 14px 12px; }
+  .card-title { font-size: 14px; }
+  .badge { font-size: 10px; padding: 2px 8px; }
+  .card-actions { opacity: 1; }
+  .pomodoro-timer { display: none; }
+  .drag-handle { display: none; }
+}
